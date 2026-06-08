@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Atlantic Voices, 1782–1798 · A Distant Reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Spectral:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --ink:#1c1714; --ink-soft:#4a423b; --faint:#8a7f74;
+  --paper:#f4ede0; --paper-2:#ece2d2; --card:#fbf6ec; --line:#d8cbb6;
+  --accent:#7c2d12; --accent-2:#5c4a1f;
+  --Religion:#5b4aa8; --Slavery:#8a3a1e; --Money:#7a5a14; --Africa:#b8521f; --Violence:#4f4a44; --Family:#1f6e54; --Sea:#1f5a8a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Spectral',Georgia,serif;line-height:1.6;
+  background-image:radial-gradient(circle at 1px 1px, rgba(120,90,50,.06) 1px, transparent 0);background-size:22px 22px;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+header{padding:56px 0 28px;border-bottom:2px solid var(--ink)}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.015em;margin-bottom:18px}
+h1 em{font-style:italic;font-weight:400}
+.sub{font-size:18px;color:var(--ink-soft);max-width:680px}
+.meta-line{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);margin-top:20px;letter-spacing:.04em}
+nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:2px;padding:8px 0;margin-bottom:36px}
+nav button{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  background:none;border:none;color:var(--faint);padding:9px 15px;cursor:pointer;border-radius:3px;transition:.15s;white-space:nowrap}
+nav button:hover{color:var(--ink);background:var(--paper-2)}
+nav button.active{color:var(--paper);background:var(--ink)}
+.view{display:none;animation:fade .4s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-family:'Fraunces',serif;font-weight:500;font-size:28px;letter-spacing:-.01em;margin-bottom:8px}
+.lede{color:var(--ink-soft);font-size:16px;max-width:720px;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-bottom:20px;
+  box-shadow:2px 3px 0 rgba(120,90,50,.08)}
+.controls{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:24px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px}
+.field label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+select{font-family:'Spectral',serif;font-size:16px;background:var(--card);border:1px solid var(--line);
+  border-radius:4px;padding:9px 12px;color:var(--ink);cursor:pointer}
+select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:24px}
+.stat{background:var(--paper-2);border-radius:5px;padding:14px 16px}
+.stat .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+.stat .v{font-family:'Fraunces',serif;font-size:30px;font-weight:500;line-height:1}
+.chart-box{position:relative;width:100%;height:300px;margin:10px 0}
+.chart-box.short{height:200px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.kw span{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--paper-2);color:var(--ink-soft);
+  padding:4px 10px;border-radius:3px;border:1px solid var(--line)}
+.passage{font-size:15px;line-height:1.7;padding:12px 16px;margin-bottom:10px;background:var(--paper-2);
+  border-left:3px solid var(--accent);border-radius:0 4px 4px 0;font-style:italic;color:var(--ink-soft)}
+.label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:22px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:400}
+td.author{font-family:'Fraunces',serif;font-weight:500;font-size:15px}
+td.num{font-family:'JetBrains Mono',monospace;text-align:right}
+.heatcell{font-family:'JetBrains Mono',monospace;text-align:center;border-radius:3px;padding:8px 4px}
+.dvoc{margin-bottom:18px}
+.dvoc .name{font-family:'Fraunces',serif;font-weight:500;font-size:17px;margin-bottom:6px}
+.dvoc .words{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-soft);line-height:1.9}
+.dvoc .words b{color:var(--accent);font-weight:500}
+.matrix{overflow-x:auto}
+.note{font-size:13px;color:var(--faint);font-style:italic;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft)}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:11px;height:11px;border-radius:2px;display:inline-block}
+footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--faint);line-height:1.7}
+.cluster-pair{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:760px){.cluster-pair{grid-template-columns:1fr 1fr}}
+.tree{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-soft);margin-top:10px;line-height:2}
+.tree b{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">A Distant Reading · 1782–1798</div>
+  <h1>Seven Voices of the<br><em>Black Atlantic</em></h1>
+  <p class="sub">A computational survey of seven Anglophone writers of African descent, publishing in the last two decades of the eighteenth century — measured by theme, style, vocabulary, and narrative shape.</p>
+  <div class="meta-line">234,233 words · Marrant · Sancho · Cugoano · Equiano · Liele · David George · Venture Smith</div>
+</header>
+
+<nav id="nav"></nav>
+
+<section class="view active" id="v-overview">
+  <h2>The corpus at a glance</h2>
+  <p class="lede">Length, lexical variety, and sentence rhythm. Type-token ratio (TTR) measures vocabulary richness but falls as texts get longer, so it tracks length as much as style.</p>
+  <div class="card matrix">
+    <table id="overview-table"></table>
+  </div>
+  <p class="note">Texts derive from OCR'd public-domain editions (Internet Archive, Project Gutenberg, Black Loyalist Heritage). Counts are approximate.</p>
+</section>
+
+<section class="view" id="v-themes">
+  <h2>Thematic density</h2>
+  <p class="lede">Each cell is a rate per 1,000 words for a keyword-defined theme. Darker means denser. The colour shows where each writer's attention concentrates.</p>
+  <div class="card matrix"><table id="theme-heat"></table></div>
+  <p class="note">Themes are imposed top-down, not discovered. Keyword matching is leaky — "master" counts toward Slavery whether it means an enslaver or a ship's master; "sold"/"bought" are double-counted across Slavery and Money. Read large gaps as real, small ones as noise.</p>
+</section>
+
+<section class="view" id="v-explore">
+  <h2>Explore a narrative</h2>
+  <p class="lede">Choose an author and theme to see how that theme's density rises and falls across the ten equal segments of the text — and read passages where the theme surfaces.</p>
+  <div class="controls">
+    <div class="field"><label>Author</label><select id="ex-author"></select></div>
+    <div class="field"><label>Theme</label><select id="ex-theme"></select></div>
+  </div>
+  <div class="stats" id="ex-stats"></div>
+  <div class="label">Narrative arc · density across 10 segments (start → end)</div>
+  <div class="card"><div class="chart-box short"><canvas id="ex-arc" role="img" aria-label="Line chart of theme density across ten narrative segments"></canvas></div></div>
+  <div class="label">Keywords counted for this theme</div>
+  <div class="kw" id="ex-kw"></div>
+  <div class="label">Sample passages</div>
+  <div id="ex-passages"></div>
+  <p class="note" id="ex-warn"></p>
+</section>
+
+<section class="view" id="v-distinctive">
+  <h2>Distinctive vocabulary</h2>
+  <p class="lede">Words each writer uses far more than the other six, ranked by weighted log-odds. These emerge from the texts themselves — no categories imposed.</p>
+  <div class="card" id="dvoc-list"></div>
+  <p class="note">Marrant's list is dominated by OCR fragments (the archaic long-s misread as "f"), a reminder that the cleaning is partial.</p>
+</section>
+
+<section class="view" id="v-cluster">
+  <h2>Who resembles whom</h2>
+  <p class="lede">Two ways to measure similarity. <b>Stylometric</b> distance compares unconscious grammatical habits (function-word frequencies). <b>Content</b> distance compares topical vocabulary. They disagree — and the disagreement is the finding.</p>
+  <div class="cluster-pair">
+    <div class="card">
+      <div class="label" style="margin-top:0">Stylometric · function words</div>
+      <div class="chart-box"><canvas id="sty-heat" role="img" aria-label="Heatmap of stylometric distance between authors"></canvas></div>
+      <div class="tree" id="sty-tree"></div>
+    </div>
+    <div class="card">
+      <div class="label" style="margin-top:0">Content · topical vocabulary</div>
+      <div class="chart-box"><canvas id="con-heat" role="img" aria-label="Heatmap of content distance between authors"></canvas></div>
+      <div class="tree" id="con-tree"></div>
+    </div>
+  </div>
+  <p class="note">Lower distance = more similar. The stylometric near-twins (Marrant &amp; David George) share a transcribed, edited voice; their content barely overlaps. Cugoano, the lone formal treatise, sits apart on both.</p>
+</section>
+
+<footer>
+  <p>Method: texts cleaned of metadata and partial OCR long-s damage, tokenised, then measured for stylometry, keyword-based thematic density, weighted log-odds distinctive vocabulary, cosine distance clustering (function-word and tf-idf), and ten-segment thematic arcs. All figures precomputed; this page runs entirely in the browser.</p>
+  <p style="margin-top:10px">The categories reflect choices, not neutral discoveries, and the keyword lists are unvalidated. Treat this as a map for closer reading, not a substitute for it.</p>
+</footer>
+</div>
+
+<script>
+const DATA = {"names":["Marrant","Sancho","Cugoano","Equiano","Liele","David George","Venture Smith"],"themes":{"Religion":["god","lord","jesus","christ","soul","sin","heaven","grace","pray","gospel","faith","baptiz","preach","holy","spirit","salvation","blessed"],"Slavery":["slave","slaver","bondage","master","chain","sold","bought","captive","freedom","liberty","emancipat"],"Money":["money","dollar","pound","guinea","trade","sell","price","paid","wages","debt","profit"],"Africa":["africa","african","guinea","native","village","custom","nation"],"Violence":["blood","death","die","dead","kill","beat","cruel","pain","suffer","wound","murder"],"Family":["wife","husband","child","children","son","daughter","brother","sister","family","marri","father","mother"],"Sea":["ship","sea","voyage","sail","vessel","captain","shore","deck","port","island"]},"authors":[{"name":"Marrant","year":1785,"genre":"spiritual autobiography","words":8867,"types":1641,"ttr":0.185,"sent":28.2,"rates":{"Religion":15.2,"Slavery":0.6,"Money":1.0,"Africa":0.8,"Violence":3.3,"Family":6.5,"Sea":0.3},"arc":{"Religion":[5.6,9.0,19.2,28.2,13.5,24.8,19.2,10.2,5.6,16.8],"Slavery":[0.0,0.0,1.1,0.0,0.0,1.1,0.0,3.4,0.0,0.0],"Money":[9.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.1,0.0],"Africa":[0.0,0.0,0.0,0.0,1.1,0.0,0.0,5.6,0.0,1.1],"Violence":[1.1,5.6,1.1,1.1,3.4,4.5,1.1,1.1,2.3,11.2],"Family":[10.2,0.0,7.9,0.0,1.1,2.3,7.9,7.9,22.6,5.6],"Sea":[0.0,0.0,0.0,0.0,0.0,0.0,1.1,0.0,0.0,2.2]},"conc":{"Religion":["13 MARRAN T, born June 15th, 1755, in New-York, in North-America, wish these gracious dealings of the Lord with me to be pub- lished, in hopes they may be useful to others, to encourage the fearful, to confirm the wavering, and to refresh the hearts of true be","The Lord spoke to me in my early days, by these removes, if I could have understood him, and said, Here we have 40 lbs no al (2) ho continuing city.\u201d We left Georgia, and went to Charles-Town, where it was intended I should be put apprentice to some trade.","Disobedience either to God or man, being one of the fruits of ."],"Slavery":["I did so, and with remarkable liberty, which wonderfully affected the people.","He said, Be it to thee as \u00ab* thou wilt ;\u201c the Lord appeared most lovely and glorious; the King himself was awakened, and the others set at liberty.","A great change took place among the people; the king's house became God's house ; the soldiers were ordered away, and the poor ED prisoner had perfect liberty, and was treated like a prince."],"Money":["The Lord spoke to me in my early days, by these removes, if I could have understood him, and said, Here we have 40 lbs no al (2) ho continuing city.\u201d We left Georgia, and went to Charles-Town, where it was intended I should be put apprentice to some trade.","I went home, and informed my sister, that T had rather learn to play upon music thari go to a trade.","He insisted upon twenty pounds don, which was paid, and I was engaged to stay with him eighteen months, and my mother to find me every thing during that term."],"Africa":["The hunting season being now at an end, we left the woods, and directed our course towards a large Indian town, belonging to the Cherokee nation; and having reached it, I said to the hunter, they will not suffer me to enter in.","These nations were then at peace with each other, and I passed among them without danger, being recommended from one to the other.","When they recollect, that the white people drove them from the American shores, the three first nations have often united, and mur- ered all the white people in the back settlements which ( 30 ) which they could lay hold of, man, woman, and child."],"Violence":["My father died when I was little more than four years of age, and before I was five my mother removed from New-York to St.","beaten for disturbing them ; but upon his promising to 9 4 4 stand 1 stand by and defend me, I agreed.","No, no; it may be asked, a wounded spirit who can cure?"],"Family":["My father died when I was little more than four years of age, and before I was five my mother removed from New-York to St.","She told me she could do nothing in it, until she had acquainted my mother with my defire, Ac- cordingly she wrote a letter upon it to my mother; which, when she.","He insisted upon twenty pounds don, which was paid, and I was engaged to stay with him eighteen months, and my mother to find me every thing during that term."],"Sea":["I told him not fifteen, He asked me how I was sup- ported before I met with this man ?","We were overtaken by a violent storm; I Was washed overboard, and thrown on again; dated into che sea a second time, and tossed upon deck again."]}},{"name":"Sancho","year":1782,"genre":"letters","words":66407,"types":7356,"ttr":0.111,"sent":21.6,"rates":{"Religion":9.9,"Slavery":1.3,"Money":1.2,"Africa":1.2,"Violence":2.4,"Family":4.6,"Sea":1.1},"arc":{"Religion":[7.7,9.3,11.9,13.7,9.8,8.3,8.1,8.0,9.6,12.9],"Slavery":[3.0,1.7,1.4,0.8,1.7,0.6,1.2,0.3,1.7,1.1],"Money":[2.0,1.5,0.6,0.2,1.4,2.6,0.6,1.4,1.8,0.5],"Africa":[2.9,0.3,0.8,0.3,2.4,0.8,0.6,0.9,2.7,0.0],"Violence":[1.7,2.3,3.0,4.4,2.4,1.1,1.1,1.1,3.0,3.8],"Family":[4.5,5.0,5.4,4.1,5.6,3.5,6.9,5.0,2.7,3.5],"Sea":[0.9,0.8,2.3,0.8,1.5,0.8,1.8,1.1,0.3,1.2]},"conc":{"Religion":["Sancho; and that not a single letter is here printed from any duplicate preserved by himself, but all have been collected from the various friends to whom they were addressed.","The Duchess secretly admired his character; and at length consented to admit him into her household, where he remained as butler till her death, when he found himself, by her Grace\u2019s bequest and his own \u0153conomy, possessed of seventy pounds in money, and an ann","Of a Negro, a Butler, and a Grocer, there are but slender anecdotes to animate the page of the biographer; but it has been held necessary to give some sketch of the very singular man, whose letters, with all their imperfections on their head, are now offered t"],"Slavery":["NICHOLS; +And Sold by C.","1729, on board a ship in the Slave trade, a few days after it had quitted the coast of Guinea for the Spanish West-Indies; and, at Carthagena, he received from the hand of the Bishop, Baptism, and the name of Ignatius.","A disease of the new climate put an early period to his mother\u2019s existence; and his father defeated the miseries of slavery by an act of suicide."],"Money":["1729, on board a ship in the Slave trade, a few days after it had quitted the coast of Guinea for the Spanish West-Indies; and, at Carthagena, he received from the hand of the Bishop, Baptism, and the name of Ignatius.","The Duchess secretly admired his character; and at length consented to admit him into her household, where he remained as butler till her death, when he found himself, by her Grace\u2019s bequest and his own \u0153conomy, possessed of seventy pounds in money, and an ann","touch not the pocket--friendship--religion--love of country--excellent topics for declamation!--but most ridiculous chimera to suffer either in money or ease--for, trust me, my M----, I am resolved upon a reform.--Truth, fair Truth, I give thee to the wind!--A"],"Africa":["The Project Gutenberg eBook of Letters of the Late Ignatius Sancho, an African This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever.","Title: Letters of the Late Ignatius Sancho, an African Author: Ignatius Sancho Contributor: Joseph Jekyll Release date: December 9, 2021 [eBook #66908] Most recently updated: October 18, 2024 Language: English Original publication: United Kingdom: J.","LETTERS OF THE LATE IGNATIUS SANCHO, AN AFRICAN."],"Violence":["The love of freedom had increased with years, and began to beat high in his bosom.--Indignation, and the dread of constant reproach arising from the detection of an amour, infinitely criminal in the eyes of three Maiden Ladies, finally determined him to abando","His noble patron was recently dead.--Ignatius flew to the Duchess for protection, who dismissed him with reproof.--He retired from her presence in a state of despondency and stupefaction.","The Duchess secretly admired his character; and at length consented to admit him into her household, where he remained as butler till her death, when he found himself, by her Grace\u2019s bequest and his own \u0153conomy, possessed of seventy pounds in money, and an ann"],"Family":["Her motives for laying them before the publick were, the desire of shewing that an untutored African may possess abilities equal to an European; and the still superior motive, of wishing to serve his worthy family.","A disease of the new climate put an early period to his mother\u2019s existence; and his father defeated the miseries of slavery by an act of suicide.","At little more than two years old, his master brought him to England, and gave him to three maiden sisters, resident at Greenwich; whose prejudices had unhappily taught them, that African ignorance was the only security for his obedience, and that to enlarge t"],"Sea":["1729, on board a ship in the Slave trade, a few days after it had quitted the coast of Guinea for the Spanish West-Indies; and, at Carthagena, he received from the hand of the Bishop, Baptism, and the name of Ignatius.","He who could penetrate the interior of Africa, might not improbably discover negro arts and polity, which could bear little analogy to the ignorance and grossness of slaves in the sugar islands, expatriated in infancy, and brutalized under the whip and the tas","Serve him, if you can--but do not trust him.--There is in the same ship, belonging to the Captain\u2019s band of music, one C-- L--n, whom I think you have seen in Privy Gardens: he is honest, trusty, good-natured, and civil; if you see him, take notice of him, and"]}},{"name":"Cugoano","year":1787,"genre":"abolitionist treatise","words":47448,"types":6506,"ttr":0.137,"sent":34.2,"rates":{"Religion":4.6,"Slavery":12.8,"Money":1.7,"Africa":6.6,"Violence":4.7,"Family":2.0,"Sea":0.3},"arc":{"Religion":[2.7,2.7,2.5,7.6,8.0,4.2,3.4,4.4,6.7,3.4],"Slavery":[13.3,22.3,13.5,12.2,11.2,9.9,11.0,14.5,9.7,10.1],"Money":[0.6,0.8,1.3,0.4,0.8,1.5,4.6,1.5,1.7,3.6],"Africa":[5.5,6.1,5.3,2.1,3.2,5.1,11.6,9.3,8.6,8.8],"Violence":[3.4,3.8,2.7,3.0,11.0,3.0,4.8,6.3,5.3,3.4],"Family":[1.9,2.7,4.4,2.1,1.1,0.8,2.7,2.1,0.6,1.1],"Sea":[0.2,0.2,0.4,0.0,0.0,0.4,1.1,0.0,0.2,0.4]},"conc":{"Religion":["LAW OF GOD, : | : a bo D OR: ; {if : Wy aie ey oy | hi PRINTED IN THE YEAR \u2018| _M.DCC.LXXXVIL.","7 when feveral great ruffans came upon us fudden- ly, and said we had committed a fault against their lord, and we must go and anfwer for it our- felves before him.","One of them pretended to be more friendly than the reft, and said, that he would fpeak to their lord to get us clear, and de- fired that we should follow him; we were then immediately divided into different, parties, and drove after him."],"Slavery":["THOUGHTS anp SENTIMENTS | ON THE EVIL san wickED TRAFFIC - OF THE SLAVERY anp COMMERCE OF THE | HUMAN SPECIES, \\ HUMBLY SUBMITTED TO \u201cThe Innazrrants of GREAT-BRITAIN, BY OTTOBAH CUGOANQO, A Native of 4FRICA.","benevolent and humane gentlemen, against the iniquitous traffic of slavery and oppreffion; has been attended with much good to many, and.","In this, as well as in many other refpects, there is one clafs of people (whose virtues of probity and humanity are well known) who are worthy of univerfal approbation and imitation, because, like men of honor \u00aband humanity, they have jointly agreed to carry o"],"Money":["Trade alone; but those caufes from wherever they originate; and become the production of slavery, the evil effects produced by it, must thew that its origin and fource is of a wicked and cri- minal nature.","So far as I can remember, some of the Africans in my country keep slaves, which they take in war, or for debt; but those which they keep are well fed, and sood care taken -of them, and treated well; SGA.","By the benevolence of some, a few may ot their, liberty, and by their own induftry and ingenuity, may acquire some learning, mechani- cal trades, or useful bufinefs ; and {ome may be brought away by different gentlemen to free countries, where they get their l"],"Africa":["THOUGHTS anp SENTIMENTS | ON THE EVIL san wickED TRAFFIC - OF THE SLAVERY anp COMMERCE OF THE | HUMAN SPECIES, \\ HUMBLY SUBMITTED TO \u201cThe Innazrrants of GREAT-BRITAIN, BY OTTOBAH CUGOANQO, A Native of 4FRICA.","to arrange an hiftory of all the bafe treatment which the African Slaves are fubjected to, in order to thew the exceeding wickednefs and evil of that infidious traffic, as the whole may ecafily appear in every part, and at every view, to be wholly and totally ","THOUGHTS AND SENTIMENTS of these obfervations may lead into a larger field of confideration, than that of the African Slave ."],"Violence":["He that flealeth a man and felleth him, or maketh merchane r i dize of him, or if he be found in his hand: then that thief | me frall die.","amifs that I should thankfully acknowledge these truly worthy and humane gentlemen with the warmett fenfe of gratitude, for their beneficent and laudable endeavours towards a total fuppref- fion of that infamous and iniquitous traffic of ftealing, kid-napping,","tied on toa very great extent in the colonies, and with an avidity as infidious, cruel and oppreffive as ever.."],"Family":["I lived with his children, enjoying peace and tran- quillity, about twenty moons, which, according to their way of reckoning time, is two years.",".9 white people, which made me afraid that they would eat me, according to our notion as children in the inland parts ot the country.","; eee \u2018\u00ab* Some pretend that the Africans, in general, \u2018* are a fet of poor, ignorant, difperfed, unfoci- \u2018* able people ; and that they think it no crime to \u2018* fell one another, and even their own wives and \u2018* children ; therefore they bring them away toa \u2018* f"],"Sea":["re, es those De a sail eos a Pe ncasa \u201c 2 THOUGHTS AND SENTIMENTS those who have endeavoured to reftore to their fellow-creatures the common rights of nature, of which efpecially the poor unfortitnate Black Peo- ple have been fs unjuftly deprived, cannot.","How won- derful is the divine goodnefs difplayed in those invaluable books the Old and New Teftaments, that \u00a58 THOUGHTS AND SENTIMENTS perior to that of beafts; and, in like manner, whatever circumftances poor freemen may be in, their fituation is much fuperio","others made their, de- {cent fouthward} by the Red,Sea,, and came over \u2018to Abyffiniayand Ethiopia, and, likely, difperfed themfelves throughout all the fouthern and inte- rior parts of Africa; and as they lived moftly un- der the torrid zone, or near-the tropi"]}},{"name":"Equiano","year":1789,"genre":"autobiography","words":83145,"types":7090,"ttr":0.085,"sent":29.3,"rates":{"Religion":7.7,"Slavery":5.8,"Money":2.2,"Africa":2.5,"Violence":3.3,"Family":2.2,"Sea":14.0},"arc":{"Religion":[5.5,1.6,2.3,4.3,4.5,4.5,3.2,20.1,20.3,11.1],"Slavery":[4.6,7.2,5.5,11.4,12.7,7.2,2.8,2.3,1.4,3.2],"Money":[1.4,0.7,0.2,4.2,4.6,4.0,2.6,1.2,1.3,1.7],"Africa":[6.6,4.3,1.3,1.1,0.7,0.7,0.8,1.1,1.9,6.5],"Violence":[2.3,5.4,2.3,3.4,3.8,3.6,1.9,3.2,4.5,2.9],"Family":[7.2,5.2,2.2,1.0,2.3,0.5,0.2,0.2,2.3,1.0],"Sea":[3.2,9.1,21.4,16.5,16.5,20.7,19.0,13.7,7.9,12.0]},"conc":{"Religion":["_WRITTEN BY HIMSELF._ _Behold, God is my salvation; I will trust and not be afraid, for the Lord Jehovah is my strength and my song; he also is become my salvation.","And in that shall ye say, Praise the Lord, call upon his name, declare his doings among the people.","[Entered at Stationer's Hall.] [Illustration: Olaudah Equiano or GUSTAVUS VASSA, _the African_] To the Lords Spiritual and Temporal, and the Commons of the Parliament of Great Britain."],"Slavery":["2, 4._ LONDON: Printed for and sold by the Author, No.","10, Union-Street, Middlesex Hospital Sold also by Mr.","_My Lords and Gentlemen_, Permit me, with the greatest deference and respect, to lay at your feet the following genuine Narrative; the chief design of which is to excite in your august assemblies a sense of compassion for the miseries which the Slave-Trade has"],"Money":["_My Lords and Gentlemen_, Permit me, with the greatest deference and respect, to lay at your feet the following genuine Narrative; the chief design of which is to excite in your august assemblies a sense of compassion for the miseries which the Slave-Trade has","That part of Africa, known by the name of Guinea, to which the trade for slaves is carried on, extends along the coast above 3400 miles, from the Senegal to Angola, and includes a variety of kingdoms.","In such a state money is of little use; however we have some small pieces of coin, if I may call them such."],"Africa":["The Project Gutenberg eBook of The Interesting Narrative of the Life of Olaudah Equiano, Or Gustavus Vassa, The African This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictio","Title: The Interesting Narrative of the Life of Olaudah Equiano, Or Gustavus Vassa, The African Author: Olaudah Equiano Release date: March 17, 2005 [eBook #15399] Most recently updated: October 4, 2024 Language: English Other information and formats: www.gute","THE INTERESTING NARRATIVE OF THE LIFE OF OLAUDAH EQUIANO, OR GUSTAVUS VASSA, THE AFRICAN."],"Violence":["Various interesting instances of oppression, cruelty, and extortion CHAP.","Adultery, however, was sometimes punished with slavery or death; a punishment which I believe is inflicted on it throughout most of the nations of Africa[A]: so sacred among them is the honour of the marriage bed, and so jealous are they of the fidelity of the","Accordingly he determined to put her to death: but it being found, just before her execution, that she had an infant at her breast; and no woman being prevailed on to perform the part of a nurse, she was spared on account of the child."],"Family":["_WRITTEN BY HIMSELF._ _Behold, God is my salvation; I will trust and not be afraid, for the Lord Jehovah is my strength and my song; he also is become my salvation.","the Earl of Scarbrough William, the Son of Ignatius Sancho Mrs.","The author's birth and parentage--His being kidnapped with his sister--Horrors of a slave ship CHAP."],"Sea":["James Chalmers Captain John Clarkson, of the Royal Navy The Rev.","Reverend Rowland Hill Miss Hill Captain John Hills, Royal Navy Edmund Hill, Esq.","N His Grace the Duke of Northumberland Captain Nurse O Edward Ogle, Esq."]}},{"name":"Liele","year":1791,"genre":"letters","words":4088,"types":1073,"ttr":0.262,"sent":27.1,"rates":{"Religion":30.3,"Slavery":6.8,"Money":0.5,"Africa":0.7,"Violence":2.7,"Family":10.8,"Sea":4.2},"arc":{"Religion":[53.9,34.3,22.1,29.4,24.5,39.2,14.7,22.1,22.1,40.9],"Slavery":[2.5,7.4,9.8,2.5,4.9,0.0,4.9,4.9,29.4,2.4],"Money":[0.0,0.0,2.5,0.0,0.0,0.0,0.0,2.5,0.0,0.0],"Africa":[0.0,2.5,0.0,2.5,0.0,0.0,0.0,0.0,2.5,0.0],"Violence":[2.5,12.3,4.9,0.0,0.0,0.0,0.0,0.0,7.4,0.0],"Family":[7.4,4.9,4.9,24.5,9.8,7.4,0.0,7.4,34.3,7.2],"Sea":[0.0,0.0,12.3,2.5,0.0,0.0,7.4,2.5,7.4,9.6]},"conc":{"Religion":["09 70 Journal of Negro History Lord in a spiritual way in that country: I always had a natural fear of God from my youth, and was often checked in conscience with thoughts of death, which barred me from many sins and bad company.","Matthew Moore, 2 one Sabbath afternoon, as I stood with curiosity to hear him, he un- folded all my dark views, opened my best behaviour and good works to me which I thought I was to be saved by, and I was con- vinced that I was not in the way to heaven, but i","After this I declared before the congregation of believers the work which God had done for my soul, and the same minister, the Rev."],"Slavery":["Henry Sharp, his master, being a deacon of the church which called George Liele to the work of the ministry, some years before his death gave him his freedom, only he continued in the family till his master's exit.","Kirk- land's demands on me, I had a certificate of my freedom from the vestry and governor, according to the act of this Island, both for myself and family.","I began, about September 1784, to preach in Kingston, in a small private house, to a good smart congregation, and I formed the church with four brethren from America besides myself, and the preaching took very good effect with the poorer sort, especially the s"],"Money":["\"At the vacuation of the country I was partly obliged to come to Jamaica, as an indented servant, for money I -owed him, he promising to be my friend in this country."],"Africa":["Moore took the sense of the church concerning brother Liele's abilities, when it appeared to be their unanimous opinion, \"that he was possessed of ministerial gifts,\" and according to the custom which obtains in some of the American churches, he was licensed a","I have one of the chosen men, whom I baptized, a deacon of the church, and a native of this country, who keeps the regulations of church matters; and I promoted a free school for the instruction of the children, both free and slaves, and he is the schoolmaster"],"Violence":["09 70 Journal of Negro History Lord in a spiritual way in that country: I always had a natural fear of God from my youth, and was often checked in conscience with thoughts of death, which barred me from many sins and bad company.","Moore was an ordained Baptist minister, of the county of Burke, in Georgia; he died, it seems, some time since.","Henry Sharp, his master, being a deacon of the church which called George Liele to the work of the ministry, some years before his death gave him his freedom, only he continued in the family till his master's exit."],"Family":["Moore took the sense of the church concerning brother Liele's abilities, when it appeared to be their unanimous opinion, \"that he was possessed of ministerial gifts,\" and according to the custom which obtains in some of the American churches, he was licensed a","Henry Sharp, his master, being a deacon of the church which called George Liele to the work of the ministry, some years before his death gave him his freedom, only he continued in the family till his master's exit.","Kirk- land's demands on me, I had a certificate of my freedom from the vestry and governor, according to the act of this Island, both for myself and family."],"Sea":["I was landed at Kingston, and by the colonel's recommendation to general Campbell, the governor of the Island, I was employed by him two years, and on leaving the island, he gave me a written certificate from under his own hand of my good behaviour.","Kirk- land's demands on me, I had a certificate of my freedom from the vestry and governor, according to the act of this Island, both for myself and family.","Governor Campbell left the Island."]}},{"name":"David George","year":1793,"genre":"spiritual autobiography","words":5099,"types":1082,"ttr":0.212,"sent":22.7,"rates":{"Religion":23.9,"Slavery":3.9,"Money":1.8,"Africa":1.2,"Violence":2.0,"Family":18.8,"Sea":2.5},"arc":{"Religion":[3.9,3.9,57.0,25.5,7.9,29.5,29.5,29.5,21.6,30.9],"Slavery":[11.8,3.9,3.9,7.9,2.0,2.0,2.0,0.0,3.9,1.9],"Money":[0.0,5.9,0.0,0.0,5.9,0.0,3.9,0.0,0.0,1.9],"Africa":[2.0,5.9,0.0,0.0,2.0,0.0,0.0,0.0,0.0,1.9],"Violence":[5.9,0.0,0.0,0.0,3.9,0.0,2.0,3.9,2.0,1.9],"Family":[21.6,7.9,15.7,29.5,27.5,19.6,19.6,13.8,5.9,27.0],"Sea":[0.0,0.0,0.0,0.0,2.0,2.0,3.9,2.0,2.0,13.5]},"conc":{"Religion":["I was born in Essex County Virginia, about fifty (50), or sixty(60) miles from Williamsburg, on Nottaway River, of parents who were brought from Africa, but who had not the fear of God before their eyes.","I believe she was on her deathbed when I got off, but I have never heard since.","I was his prize and lived with him from the Christmas month till April, when he went into his town, Augusta, in the Creek nation."],"Slavery":["I had four (4) brothers and four (4) ,sisters, who, with myself were all born in slavery.","Our master's name was Chapel - a very bad man to the Negroes.","She was masters cook, and if they only thought she might do anything better than she did, instead of speaking to her as to a servant, they would strip her directly and cut away."],"Money":["When I had been at work there two or three weeks, A hue and cry found me out, and the master said to me, there are thirty (30) guineas offered for you, but I will have no hand in it.","Gaulfin, who lived on Savannah River; at Silver Bluff, and who was afterward my master, traded in these parts among the Indians in deer skins.","He sent us a steer, which I sold, and had now in all thirteen (13) dollars and about three (3) guineas besides, with which I designed to pay our passage and set off for Charlestown, but the British light horse came in, and took it all away."],"Africa":["I was born in Essex County Virginia, about fifty (50), or sixty(60) miles from Williamsburg, on Nottaway River, of parents who were brought from Africa, but who had not the fear of God before their eyes.","When I had been at work there two or three weeks, A hue and cry found me out, and the master said to me, there are thirty (30) guineas offered for you, but I will have no hand in it.","I was his prize and lived with him from the Christmas month till April, when he went into his town, Augusta, in the Creek nation."],"Violence":["I also have been whipped many a time on my naked skin, and sometimes till the blood has run down over my waistband, but the greatest grief I then had was to see them whip my mother, and to hear her on her knees, begging for mercy.","I believe she was on her deathbed when I got off, but I have never heard since.","Master's rough and cruel usage was the reason for my running away."],"Family":["In a conversation with Brother Rippon of London and Brother Pearce in Birmingham.","My fathers name was John and my mothers name Judith.","I had four (4) brothers and four (4) ,sisters, who, with myself were all born in slavery."],"Sea":["This was before Christmas, and we stayed there till June, -but as no way was open for me to preach to my own color, I got leave to go to Shelburne, (150 miles or more, I suppose) by sea in the suit of Gen.","We had then a day of hearing what the Lord had done, and I and, my wife hearing their experiences, and I received four of my own colour, brother Samson, brother John, sister Effie, and sister Dinah, these all were well, at Sierra Leone, except brother Sampson,","We were increasing al the winter, and baptized almost every month, and administered the Lords Supper first of all once, in two months, but the frame of the meeting was not all up, nor had we covered it with shingles till about the middle of the summer, and the"]}},{"name":"Venture Smith","year":1798,"genre":"autobiography","words":10179,"types":1928,"ttr":0.189,"sent":22.7,"rates":{"Religion":2.2,"Slavery":12.3,"Money":8.8,"Africa":2.8,"Violence":2.0,"Family":11.5,"Sea":5.3},"arc":{"Religion":[1.0,1.0,2.9,3.9,2.0,0.0,2.0,2.9,1.0,4.9],"Slavery":[4.9,2.0,0.0,16.7,20.6,21.6,25.6,11.8,6.9,12.7],"Money":[1.0,1.0,4.9,0.0,1.0,6.9,12.8,33.4,19.7,7.8],"Africa":[11.8,5.9,1.0,4.9,0.0,0.0,0.0,0.0,0.0,4.9],"Violence":[0.0,1.0,4.9,1.0,2.9,2.9,1.0,0.0,2.0,3.9],"Family":[22.6,11.8,9.8,7.9,5.9,14.7,5.9,5.9,15.7,14.6],"Sea":[0.0,0.0,2.0,15.7,4.9,2.9,0.0,10.8,12.8,3.9]},"conc":{"Religion":["It was then about one year since my mother brought me here.","Upon turning out those articles, the enemy pledged their faith and honor that they would not attack him.","All this availed not the least to make him give up his money, but he despised all the tortures which they inflicted, until the continued exercise and increase of torment, obliged him to sink and expire."],"Slavery":["It may perhaps, not be unpleasing to see the efforts of a great mind wholly uncultivated, enfeebled and depressed by slavery, and struggling under every disadvantage.","The reader may here see a Franklin and a Washington, in a state of nature, or rather, in a state of slavery.","One of them took me by the arm, and the other by the thigh, and before their master could come and relieve me, they lacerated my flesh to such a degree, that the scars are very visible to the present day."],"Money":["_Containing an account of his life, from his birth to the time of his leaving his native country._ I was born at Dukandarra, in Guinea, about the year 1729.","These were to pay them a large sum of money, three hundred fat cattle, and a great number of goats, sheep, asses, &c.","The women and myself being pretty submissive, had tolerable treatment from the enemy, while my father was closely interrogated respecting his money which they knew he must have."],"Africa":["Destitute as he is of all education, he still exhibits striking traces of native ingenuity and good sense.","_Containing an account of his life, from his birth to the time of his leaving his native country._ I was born at Dukandarra, in Guinea, about the year 1729.","The first thing worthy of notice which I remember was, a contention between my father and mother, on account of my father's marrying his third wife without the consent of his first and eldest, which was contrary to the custom generally observed among my countr"],"Violence":["He came and carried me home, as I was unable to go myself on account of my wounds.","But as he gave them no account of it, he was instantly cut and pounded on his body with great inhumanity, that he might be induced by the torture he suffered to make the discovery.","He thus died without informing his enemies of the place where his money lay."],"Family":["My father's name was Saungm Furro, Prince of the Tribe of Dukandarra.","My father had three wives.","By his first wife he had three children."],"Sea":["After destroying the old prince, they decamped and immediately marched towards the sea, lying to the west, taking with them myself and the women prisoners.","When we entered the place we could not see the least appearance of either houses or inhabitants, but upon stricter search found, that instead of houses above ground they had dens in the sides of hillocks, contiguous to ponds and streams of water.","The invaders then pinioned the prisoners of all ages and sexes indiscriminately, took their flocks and all their effects, and moved on their way towards the sea."]}}],"distinctive":{"Marrant":["ked","aid","lord","wered","ome","ent","ter","ing","hou","elf","wer","upon"],"Sancho":["sancho","letter","mrs","friend","good","dear","sir","yours","love","best","wish","heart"],"Cugoano":["slavery","men","evil","sentiments","them","law","wickedness","weft","any","laws","may","iniquity"],"Equiano":["ship","captain","board","our","vessel","some","saw","shore","could","used","very","montserrat"],"Liele":["church","baptist","members","liele","brother","savannah","country","gospel","kingston","andrew","congregation","rev"],"David George":["brother","shelburne","baptized","came","river","preached","halifax","lords","bluff","about","miles","palmer"],"Venture Smith":["master","pounds","after","heddy","purchased","venture","stanton","two","six","money","out","enemy"]},"cluster":{"names":["Marrant","Sancho","Cugoano","Equiano","Liele","David George","Venture Smith"],"stylometric":{"D":[[0.0,0.104,0.127,0.039,0.098,0.023,0.047],[0.104,0.0,0.06,0.055,0.047,0.088,0.088],[0.127,0.06,0.0,0.054,0.051,0.094,0.107],[0.039,0.055,0.054,0.0,0.029,0.024,0.032],[0.098,0.047,0.051,0.029,0.0,0.079,0.08],[0.023,0.088,0.094,0.024,0.079,0.0,0.049],[0.047,0.088,0.107,0.032,0.08,0.049,0.0]],"order":["Venture Smith","Marrant","David George","Cugoano","Sancho","Equiano","Liele"]},"content":{"D":[[0.0,0.81,0.795,0.668,0.796,0.686,0.772],[0.81,0.0,0.78,0.613,0.704,0.777,0.777],[0.795,0.78,0.0,0.673,0.808,0.809,0.795],[0.668,0.613,0.673,0.0,0.629,0.509,0.443],[0.796,0.704,0.808,0.629,0.0,0.549,0.685],[0.686,0.777,0.809,0.509,0.549,0.0,0.613],[0.772,0.777,0.795,0.443,0.685,0.613,0.0]],"order":["Cugoano","Marrant","Sancho","Equiano","Venture Smith","Liele","David George"]}}};
+const THEME_COLORS={Religion:'#5b4aa8',Slavery:'#8a3a1e',Money:'#7a5a14',Africa:'#b8521f',Violence:'#4f4a44',Family:'#1f6e54',Sea:'#1f5a8a'};
+const THEMES=Object.keys(DATA.themes);
+const $=s=>document.querySelector(s);
+
+// ---- nav ----
+const TABS=[['overview','Corpus'],['themes','Themes'],['explore','Explore'],['distinctive','Vocabulary'],['cluster','Clusters']];
+const nav=$('#nav');
+TABS.forEach(([id,label],i)=>{
+  const b=document.createElement('button');b.textContent=label;if(i===0)b.className='active';
+  b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');$('#v-'+id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});};
+  nav.appendChild(b);
+});
+
+// ---- overview table ----
+(function(){
+  const t=$('#overview-table');
+  t.innerHTML='<tr><th>Author</th><th>Year</th><th>Genre</th><th style="text-align:right">Words</th><th style="text-align:right">Types</th><th style="text-align:right">TTR</th><th style="text-align:right">Words/sent</th></tr>';
+  DATA.authors.slice().sort((a,b)=>a.year-b.year).forEach(a=>{
+    const r=document.createElement('tr');
+    r.innerHTML=`<td class="author">${a.name}</td><td class="num">${a.year}</td><td style="color:var(--ink-soft)">${a.genre}</td><td class="num">${a.words.toLocaleString()}</td><td class="num">${a.types.toLocaleString()}</td><td class="num">${a.ttr.toFixed(3)}</td><td class="num">${a.sent.toFixed(1)}</td>`;
+    t.appendChild(r);
+  });
+})();
+
+// ---- theme heatmap table ----
+(function(){
+  const t=$('#theme-heat');
+  let max=0;DATA.authors.forEach(a=>THEMES.forEach(th=>{if(a.rates[th]>max)max=a.rates[th];}));
+  let head='<tr><th>Theme</th>';DATA.authors.forEach(a=>head+=`<th style="text-align:center">${a.name.split(' ')[0]}</th>`);head+='</tr>';
+  t.innerHTML=head;
+  THEMES.forEach(th=>{
+    const r=document.createElement('tr');
+    let html=`<td class="author" style="color:${THEME_COLORS[th]}">${th}</td>`;
+    DATA.authors.forEach(a=>{
+      const v=a.rates[th],alpha=Math.pow(v/max,0.6);
+      const c=THEME_COLORS[th];
+      const rgb=[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
+      const txt=alpha>0.45?'#fbf6ec':'var(--ink)';
+      html+=`<td class="heatcell" style="background:rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha});color:${txt}">${v.toFixed(1)}</td>`;
+    });
+    r.innerHTML=html;t.appendChild(r);
+  });
+})();
+
+// ---- explorer ----
+(function(){
+  const aSel=$('#ex-author'),tSel=$('#ex-theme');
+  DATA.authors.forEach((a,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${a.name} (${a.year})`;aSel.appendChild(o);});
+  THEMES.forEach(th=>{const o=document.createElement('option');o.value=th;o.textContent=th;tSel.appendChild(o);});
+  aSel.value=6;tSel.value='Money';
+  let chart;
+  function render(){
+    const a=DATA.authors[+aSel.value],th=tSel.value,c=THEME_COLORS[th];
+    const ranked=DATA.authors.slice().sort((x,y)=>y.rates[th]-x.rates[th]);
+    const rank=ranked.findIndex(x=>x.name===a.name)+1;
+    $('#ex-stats').innerHTML=
+      `<div class="stat"><div class="l">Rate /1000 words</div><div class="v" style="color:${c}">${a.rates[th].toFixed(1)}</div></div>`+
+      `<div class="stat"><div class="l">Rank in corpus</div><div class="v">#${rank}<span style="font-size:16px;color:var(--faint)"> / 7</span></div></div>`+
+      `<div class="stat"><div class="l">Total words</div><div class="v">${(a.words/1000).toFixed(1)}k</div></div>`+
+      `<div class="stat"><div class="l">Genre</div><div class="v" style="font-size:16px;font-family:Spectral,serif;font-style:italic">${a.genre}</div></div>`;
+    $('#ex-kw').innerHTML=DATA.themes[th].map(w=>`<span>${w}</span>`).join('');
+    const ps=a.conc&&a.conc[th]?a.conc[th]:[];
+    $('#ex-passages').innerHTML=ps.length?ps.map(s=>`<div class="passage" style="border-left-color:${c}">&ldquo;${s}&rdquo;</div>`).join(''):'<p style="color:var(--faint);font-style:italic">No sample passages captured.</p>';
+    $('#ex-warn').textContent='Passages are a small sample drawn from the first keyword matches, lightly cleaned of OCR damage. Some are false hits — title pages, headings, or off-sense uses of a keyword.';
+    if(chart)chart.destroy();
+    chart=new Chart($('#ex-arc'),{type:'line',
+      data:{labels:['1','2','3','4','5','6','7','8','9','10'],
+        datasets:[{data:a.arc[th],borderColor:c,backgroundColor:c+'22',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:c,borderWidth:2}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        scales:{y:{beginAtZero:true,grid:{color:'rgba(120,90,50,.12)'},ticks:{font:{family:'JetBrains Mono',size:10}}},
+                x:{grid:{display:false},ticks:{font:{family:'JetBrains Mono',size:10}},title:{display:true,text:'segment (start → end)',font:{family:'JetBrains Mono',size:10},color:'#8a7f74'}}},
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toFixed(1)+' /1000'}}}}});
+  }
+  aSel.onchange=render;tSel.onchange=render;render();
+})();
+
+// ---- distinctive vocab ----
+(function(){
+  const box=$('#dvoc-list');
+  DATA.authors.forEach(a=>{
+    const d=DATA.distinctive[a.name]||[];
+    const div=document.createElement('div');div.className='dvoc';
+    div.innerHTML=`<div class="name">${a.name}</div><div class="words">${d.map((w,i)=>i<4?`<b>${w}</b>`:w).join(' · ')}</div>`;
+    box.appendChild(div);
+  });
+})();
+
+// ---- cluster heatmaps ----
+function clusterHeat(canvasId,treeId,obj){
+  const names=DATA.cluster.names,D=obj.D,n=names.length;
+  const pts=[];let maxd=0;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){pts.push({x:j,y:i,v:D[i][j]});if(D[i][j]>maxd)maxd=D[i][j];}
+  new Chart($('#'+canvasId),{type:'scatter',
+    data:{datasets:[{data:pts,parsing:false,
+      pointBackgroundColor:c=>{const v=c.raw.v/maxd;return `rgba(124,45,18,${0.12+0.8*(1-v)})`;},
+      pointRadius:18,pointStyle:'rect'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:{min:-0.5,max:n-0.5,ticks:{stepSize:1,callback:v=>names[v]?names[v].split(' ')[0]:'',font:{family:'JetBrains Mono',size:9},maxRotation:60,minRotation:60},grid:{display:false}},
+              y:{min:-0.5,max:n-0.5,reverse:true,ticks:{stepSize:1,callback:v=>names[v]?names[v].split(' ')[0]:'',font:{family:'JetBrains Mono',size:9}},grid:{display:false}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${names[c.raw.y]} ↔ ${names[c.raw.x]}: ${c.raw.v.toFixed(2)}`}}}}});
+  $('#'+treeId).innerHTML='Cluster order:<br>'+obj.order.map(x=>x===obj.order[0]?`<b>${x}</b>`:x).join(' → ');
+}
+clusterHeat('sty-heat','sty-tree',DATA.cluster.stylometric);
+clusterHeat('con-heat','con-tree',DATA.cluster.content);
+</script>
+</body>
+</html>
